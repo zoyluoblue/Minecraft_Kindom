@@ -19,6 +19,12 @@ function rejectText(file, needle, label) {
   }
 }
 
+function rejectFile(relativePath, label) {
+  if (fs.existsSync(path.join(root, relativePath))) {
+    throw new Error(`${label}: unexpected file ${relativePath}`);
+  }
+}
+
 function requireFootprint(file, name, expected, label) {
   const text = read(file);
   const pattern = new RegExp(`new Footprint\\("${name}",\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+),\\s*(-?\\d+)\\)`);
@@ -137,17 +143,15 @@ const checks = [
   () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [x] 南门检查站与军事外景 1", "other beauty south gate checklist"),
   () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [x] 城市公共景观与功能设施 1", "other beauty public facility checklist"),
   () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "无法完成项", "other beauty unresolved list"),
-  () => requireText("GAMEPLAY_GUIDE.md", "原创程序化生成规则", "guide schematic note"),
-  () => requireText("GAMEPLAY_GUIDE.md", "中心大殿", "guide core hall note"),
-  () => requireText("GAMEPLAY_GUIDE.md", "王国宝库", "guide treasury note"),
-  () => requireText("GAMEPLAY_GUIDE.md", "双塔门楼", "guide gatehouse note"),
-  () => requireText("GAMEPLAY_GUIDE.md", "CITY_OTHER_BEAUTY_CHECKLIST.md", "guide other beauty checklist"),
-  () => requireText("GAMEPLAY_GUIDE.md", "公共市场", "guide public market note"),
-  () => requireText("GAMEPLAY_GUIDE.md", "医疗帐篷", "guide medical tent note"),
+  () => requireText("readme.md", "## 创造模式测试流程", "README merged creative flow"),
+  () => requireText("readme.md", "## 城池维护和资源明细", "README merged maintenance details"),
+  () => requireText("readme.md", "## 探索侦察", "README merged exploration details"),
+  () => requireText("readme.md", "## 士兵系统", "README merged soldier details"),
+  () => requireText("readme.md", "## 领地保护", "README merged territory protection"),
   () => rejectText("src/main/java/com/zoyluo/kindom/generation/MilitaryStructureKit.java", "Blocks.WHITE_BED", "no barracks bed clutter"),
   () => rejectText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [ ]", "other beauty checklist has no unchecked items"),
   () => rejectText("readme.md", "更多床", "README stale bed wording"),
-  () => rejectText("GAMEPLAY_GUIDE.md", "更多床", "guide stale bed wording")
+  () => rejectFile("GAMEPLAY_GUIDE.md", "GAMEPLAY_GUIDE content merged into README")
 ];
 
 for (const check of checks) {
