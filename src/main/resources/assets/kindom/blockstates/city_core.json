@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "kindom:block/city_core"
+    }
+  }
+}

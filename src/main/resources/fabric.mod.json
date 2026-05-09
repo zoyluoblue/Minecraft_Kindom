@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "kindom",
+  "version": "${version}",
+  "name": "王国战争",
+  "description": "为 Minecraft 1.21.3 添加王国、城池、资源、国民、士兵和攻城占领玩法。",
+  "authors": [
+    "zoyluo"
+  ],
+  "contact": {
+    "sources": "https://github.com/zoyluo"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.zoyluo.kindom.Kindom"
+    ],
+    "client": [
+      "com.zoyluo.kindom.KindomClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.3",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

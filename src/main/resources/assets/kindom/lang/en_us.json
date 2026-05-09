@@ -1,0 +1,16 @@
+{
+  "block.kindom.city_core": "主城核心",
+  "item.kindom.city_core": "主城核心",
+  "entity.kindom.archer": "弓兵",
+  "entity.kindom.citizen": "国民",
+  "entity.kindom.engineer": "工兵",
+  "entity.kindom.farmer": "农民",
+  "entity.kindom.militia": "民兵",
+  "entity.kindom.swordsman": "剑士",
+  "item.kindom.command_staff": "指挥棒",
+  "itemGroup.kindom.kindom": "王国战争",
+  "text.kindom.city.exists": "这里已经在其他城池范围内，不能建立新城池。",
+  "text.kindom.city.founded": "已建立城池：%s，半径 %s 格。",
+  "text.kindom.kingdom.missing": "你还没有王国。先使用 /kingdom create <名称> 创建王国。",
+  "tooltip.kindom.command_staff": "右键本国士兵编队，潜行右键地面集结，右键核心设置进攻或回防目标。"
+}
