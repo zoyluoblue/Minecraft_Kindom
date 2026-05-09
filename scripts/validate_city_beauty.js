@@ -132,26 +132,21 @@ const checks = [
   () => requireText("readme.md", "中心大殿", "README core hall note"),
   () => requireText("readme.md", "王国宝库", "README treasury note"),
   () => requireText("readme.md", "双塔门楼", "README gatehouse note"),
-  () => requireText("readme.md", "CITY_OTHER_BEAUTY_CHECKLIST.md", "README other beauty checklist"),
+  () => requireText("readme.md", "主城其他内容美化完成情况", "README other beauty checklist summary"),
   () => requireText("readme.md", "公共市场", "README public market note"),
   () => requireText("readme.md", "医疗帐篷", "README medical tent note"),
-  () => requireText("CITY_BEAUTY_CHECKLIST.md", "- [x] 议政厅 1", "city beauty checklist"),
-  () => requireText("CITY_BEAUTY_CHECKLIST.md", "无法完成项", "city beauty unresolved list"),
-  () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [x] 农庄 1", "other beauty farm checklist"),
-  () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [x] 民居区 1", "other beauty residential checklist"),
-  () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [x] 中心广场与道路 1", "other beauty plaza checklist"),
-  () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [x] 南门检查站与军事外景 1", "other beauty south gate checklist"),
-  () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [x] 城市公共景观与功能设施 1", "other beauty public facility checklist"),
-  () => requireText("CITY_OTHER_BEAUTY_CHECKLIST.md", "无法完成项", "other beauty unresolved list"),
+  () => requireText("readme.md", "议政厅、围墙、仓库、兵营、箭塔共 100 条建议已逐项完成", "README first beauty checklist summary"),
+  () => requireText("readme.md", "农庄、民居区、中心广场与道路、南门检查站与军事外景、城市公共景观与功能设施共 100 条建议已逐项完成", "README other beauty checklist summary"),
   () => requireText("readme.md", "## 创造模式测试流程", "README merged creative flow"),
   () => requireText("readme.md", "## 城池维护和资源明细", "README merged maintenance details"),
   () => requireText("readme.md", "## 探索侦察", "README merged exploration details"),
   () => requireText("readme.md", "## 士兵系统", "README merged soldier details"),
   () => requireText("readme.md", "## 领地保护", "README merged territory protection"),
   () => rejectText("src/main/java/com/zoyluo/kindom/generation/MilitaryStructureKit.java", "Blocks.WHITE_BED", "no barracks bed clutter"),
-  () => rejectText("CITY_OTHER_BEAUTY_CHECKLIST.md", "- [ ]", "other beauty checklist has no unchecked items"),
   () => rejectText("readme.md", "更多床", "README stale bed wording"),
-  () => rejectFile("GAMEPLAY_GUIDE.md", "GAMEPLAY_GUIDE content merged into README")
+  () => rejectFile("GAMEPLAY_GUIDE.md", "GAMEPLAY_GUIDE content merged into README"),
+  () => rejectFile("CITY_BEAUTY_CHECKLIST.md", "city beauty checklist summary merged into README"),
+  () => rejectFile("CITY_OTHER_BEAUTY_CHECKLIST.md", "other city beauty checklist summary merged into README")
 ];
 
 for (const check of checks) {
